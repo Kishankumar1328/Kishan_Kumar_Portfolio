@@ -20,7 +20,7 @@ export const PERSON = {
     'I build practical AI applications across generative AI, retrieval-augmented generation, and computer vision. At Neointelli Technologies, I contribute to AI recruitment, industrial monitoring, asset management, and agent-assisted development.',
   location: 'Tiruppur, Tamil Nadu, India',
   resumeUrl: '/resume/kishankumar-sureshkumar-resume.pdf',
-  portraitUrl: '/images/about-portrait.webp',
+  portraitUrl: '/images/about-portrait-stand.webp',
   heroPosterUrl: '/images/hero-poster.webp',
   availability: 'Available for AI / ML Engineering Roles',
 } as const;

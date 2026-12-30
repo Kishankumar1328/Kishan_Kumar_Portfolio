@@ -292,7 +292,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-[290px] sm:w-[360px] lg:w-[445px] transition-transform duration-300 ease-out"
+              className="relative w-[270px] sm:w-[330px] lg:w-[385px] lg:pt-10 transition-transform duration-300 ease-out"
               style={{
                 transform: `translate3d(${(parallax.x * 14).toFixed(1)}px, ${(
                   parallax.y * 8
@@ -300,20 +300,17 @@ export function About() {
               }}
             >
               <Image
-                src="/images/about-portrait-pastel.png"
+                src="/images/about-portrait-stand.webp"
                 alt={`Portrait of ${PERSON.canonicalName}`}
-                width={540}
-                height={660}
-                sizes="(max-width: 768px) 320px, 410px"
+                width={964}
+                height={1502}
+                sizes="(max-width: 768px) 300px, 385px"
                 className="relative z-10 w-full h-auto object-contain drop-shadow-[0_16px_32px_rgba(16,28,42,0.18)]"
-              />
-              {/* Bottom blend at waistline into divider */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-20"
                 style={{
-                  background:
-                    'linear-gradient(to top, var(--bg-primary) 0%, transparent 100%)',
+                  maskImage:
+                    'linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%)',
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%)',
                 }}
               />
             </motion.div>
