@@ -72,13 +72,13 @@ export function Hero() {
         {/* Oversized PORTFOLIO Background Typography */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-[20%] sm:top-[18%] lg:top-[15%] flex justify-center z-0 px-2"
+          className="absolute inset-x-0 top-[16%] sm:top-[14%] lg:top-[11%] flex justify-center z-0 px-2"
         >
           <span
-            className="font-[family-name:var(--font-condensed)] text-[clamp(4.8rem,17.2vw,16.5rem)] leading-[0.84] tracking-[0.015em] uppercase text-center whitespace-nowrap bg-clip-text text-transparent"
+            className="font-[family-name:var(--font-condensed)] text-[clamp(4.8rem,17.2vw,16.5rem)] leading-[1.08] pt-2 pb-1 tracking-[0.015em] uppercase text-center whitespace-nowrap bg-clip-text text-transparent"
             style={{
               backgroundImage:
-                'linear-gradient(180deg, #424B84 0%, #457295 48%, rgba(112, 168, 171, 0.35) 84%, rgba(245, 242, 237, 0) 100%)',
+                'linear-gradient(180deg, #424B84 10%, #457295 50%, rgba(112, 168, 171, 0.35) 82%, rgba(245, 242, 237, 0) 96%)',
             }}
           >
             PORTFOLIO
