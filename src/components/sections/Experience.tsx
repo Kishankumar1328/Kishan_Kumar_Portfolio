@@ -396,9 +396,6 @@ export function Experience() {
                       <span className="block mt-0.5 font-mono text-[11px] lg:text-[11.5px] tracking-[0.04em] text-[var(--text-secondary)]">
                         {entry.duration}
                       </span>
-                      <span className="block mt-1 text-[12px] leading-snug text-[var(--text-secondary)] line-clamp-2">
-                        {entry.summary ?? entry.responsibilities[0]}
-                      </span>
                     </span>
                   </button>
                 </motion.li>
@@ -463,9 +460,6 @@ export function Experience() {
                       </div>
                       <ArrowUpRight className="w-4 h-4 text-[var(--text-secondary)] shrink-0 mt-1" aria-hidden="true" />
                     </div>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                      {entry.summary ?? entry.responsibilities[0]}
-                    </p>
                   </button>
                 </li>
               );
