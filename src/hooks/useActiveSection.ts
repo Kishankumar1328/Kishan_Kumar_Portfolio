@@ -2,51 +2,62 @@
 
 import { useEffect, useState } from 'react';
 
-export function useActiveSection(sectionIds: string[]): string {
+export function useActiveSection(sectionIds: readonly string[]): string {
   const fallbackId = sectionIds[0] ?? '';
   const [activeId, setActiveId] = useState<string>(fallbackId);
 
   useEffect(() => {
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
+    if (sectionIds.length === 0) return;
 
-    if (elements.length === 0) return;
+    let frame = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (window.scrollY < 160 && sectionIds.includes('hero')) {
-          setActiveId('hero');
-          return;
-        }
+    const computeActive = () => {
+      frame = 0;
+      const scrollY = window.scrollY;
+      const navHeight = window.innerWidth >= 768 ? 72 : 60;
 
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
-        } else if (window.scrollY < 220) {
-          setActiveId(fallbackId);
-        }
-      },
-      {
-        rootMargin: '-22% 0px -55% 0px',
-        threshold: [0.08, 0.25, 0.5],
-      }
-    );
-
-    const onScrollTop = () => {
-      if (window.scrollY < 140 && sectionIds.includes('hero')) {
+      if (scrollY < 80 && sectionIds.includes('hero')) {
         setActiveId('hero');
+        return;
       }
+
+      const nearBottom =
+        scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 24;
+      if (nearBottom) {
+        setActiveId(sectionIds[sectionIds.length - 1] ?? fallbackId);
+        return;
+      }
+
+      // Use deterministic reading line instead of intersectionRatio so tall sections (e.g. #projects) never lose to shorter neighbors
+      const readingLine = scrollY + navHeight + 140;
+      let current = fallbackId;
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + scrollY;
+        if (top <= readingLine) {
+          current = id;
+        }
+      }
+
+      setActiveId(current);
     };
 
-    elements.forEach((el) => observer.observe(el));
-    window.addEventListener('scroll', onScrollTop, { passive: true });
+    const scheduleCompute = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(computeActive);
+    };
+
+    computeActive();
+    window.addEventListener('scroll', scheduleCompute, { passive: true });
+    window.addEventListener('resize', scheduleCompute, { passive: true });
+
     return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', onScrollTop);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', scheduleCompute);
+      window.removeEventListener('resize', scheduleCompute);
     };
   }, [sectionIds, fallbackId]);
 

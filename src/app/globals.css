@@ -220,6 +220,143 @@
   border-radius: 16px;
 }
 
+/* Interlocking Contact Bento Grid & Organic Masked Surfaces */
+.contact-bento-grid {
+  --bento-gap: 12px;
+  --bento-bump-y: 340px;
+}
+
+.bento-social-bump {
+  display: none;
+}
+
+.bento-intro-border,
+.bento-intro-fill {
+  border-radius: 24px;
+}
+
+@media (min-width: 1024px) {
+  .contact-bento-grid {
+    grid-template-columns: minmax(88px, 7fr) 33fr 62px minmax(0, 27fr) minmax(0, 27fr);
+    grid-template-rows: 96px 1fr auto;
+    gap: var(--bento-gap);
+  }
+
+  .bento-social-bump {
+    display: block;
+    position: absolute;
+    left: calc(100% - 1px);
+    top: calc(var(--bento-bump-y) - 50px);
+    width: 24px;
+    height: 100px;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .bento-social-bump::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-size: 24px 100px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='100' viewBox='0 0 24 100'%3E%3Cpath d='M0 14.5 L0.5 14.5 A24 24 0 0 0 10.32 33.86 A20 20 0 0 1 10.32 66.14 A24 24 0 0 0 0.5 85.5 L0 85.5 Z' fill='%23F5F2ED'/%3E%3Cpath d='M0.5 14.5 A24 24 0 0 0 10.32 33.86 A20 20 0 0 1 10.32 66.14 A24 24 0 0 0 0.5 85.5' fill='none' stroke='%23101C2A' stroke-opacity='0.11' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
+  /* Standard rounded-corner fallback if CSS mask-composite is unavailable */
+  .bento-intro-border {
+    border-radius: 26px;
+  }
+
+  .bento-intro-fill {
+    border-radius: 25px;
+  }
+
+  @supports (mask-composite: subtract) {
+    .bento-intro-border {
+      border-top-left-radius: 26px;
+      border-bottom-left-radius: 26px;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      mask-image:
+        linear-gradient(#000, #000),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='100' viewBox='0 0 30 100'%3E%3Cpath d='M0 14.5 A12 12 0 0 0 4.91 24.18 A32 32 0 0 1 4.91 75.82 A12 12 0 0 0 0 85.5 Z' fill='%23000'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='102' height='180' viewBox='0 0 102 180'%3E%3Cpath d='M76 0 A26 26 0 0 1 102 26 L102 0 Z M102 72 A24 24 0 0 1 78 96 A50 50 0 0 0 28 146 L28 180 L102 180 Z' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(#000, #000),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M0 26 L26 26 L26 0 A26 26 0 0 1 0 26 Z' fill='%23000'/%3E%3C/svg%3E");
+      mask-size:
+        100% 100%,
+        30px 100px,
+        102px 180px,
+        74px calc(100% - 178px),
+        26px 26px;
+      mask-position:
+        0 0,
+        left 0 top calc(var(--bento-bump-y) - 50px),
+        right 0 top 0,
+        right 0 bottom 0,
+        right 74px bottom 0;
+      mask-repeat: no-repeat;
+      mask-composite: subtract, add, add, add, add;
+    }
+
+    .bento-intro-fill {
+      border-top-left-radius: 25px;
+      border-bottom-left-radius: 25px;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      mask-image:
+        linear-gradient(#000, #000),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='100' viewBox='0 0 30 100'%3E%3Cpath d='M0 13.5 A11 11 0 0 0 4.5 22.38 A33 33 0 0 1 4.5 75.62 A11 11 0 0 0 0 84.5 Z' fill='%23000'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='101' height='180' viewBox='0 0 101 180'%3E%3Cpath d='M76 0 A25 25 0 0 1 101 25 L101 0 Z M101 71 A23 23 0 0 1 78 94 A51 51 0 0 0 27 145 L27 180 L101 180 Z' fill='%23000'/%3E%3C/svg%3E"),
+        linear-gradient(#000, #000),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25' viewBox='0 0 25 25'%3E%3Cpath d='M0 25 L25 25 L25 0 A25 25 0 0 1 0 25 Z' fill='%23000'/%3E%3C/svg%3E");
+      mask-size:
+        100% 100%,
+        30px 100px,
+        101px 180px,
+        74px calc(100% - 178px),
+        25px 25px;
+      mask-position:
+        0 0,
+        left 0 top calc(var(--bento-bump-y) - 51px),
+        right 0 top 0,
+        right 0 bottom 0,
+        right 74px bottom 0;
+      mask-repeat: no-repeat;
+      mask-composite: subtract, add, add, add, add;
+    }
+  }
+}
+
+@keyframes caseStudyFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes caseStudyDialogIn {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.case-study-overlay[data-state="open"] {
+  animation: caseStudyFadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.case-study-dialog[data-state="open"] {
+  animation: caseStudyDialogIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Briefcase,
   Code2,
@@ -29,8 +29,10 @@ const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [clickedId, setClickedId] = useState<string | null>(null);
+  const lockTimerRef = useRef<number | null>(null);
   const activeId = useActiveSection(SECTION_IDS);
-  const currentActive = activeId || 'hero';
+  const currentActive = clickedId ?? (activeId || 'hero');
   const { scrollToHref } = useSmoothScroll();
 
   useEffect(() => {
@@ -38,6 +40,26 @@ export function Navbar() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const clearClickLock = () => {
+      if (lockTimerRef.current !== null) {
+        window.clearTimeout(lockTimerRef.current);
+        lockTimerRef.current = null;
+      }
+      setClickedId(null);
+    };
+
+    window.addEventListener('wheel', clearClickLock, { passive: true });
+    window.addEventListener('touchmove', clearClickLock, { passive: true });
+    return () => {
+      window.removeEventListener('wheel', clearClickLock);
+      window.removeEventListener('touchmove', clearClickLock);
+      if (lockTimerRef.current !== null) {
+        window.clearTimeout(lockTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -64,11 +86,24 @@ export function Navbar() {
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
+    href: string,
+    id?: string
   ) => {
     if (href.startsWith('#')) {
       e.preventDefault();
       setMobileOpen(false);
+
+      if (id) {
+        setClickedId(id);
+        if (lockTimerRef.current !== null) {
+          window.clearTimeout(lockTimerRef.current);
+        }
+        lockTimerRef.current = window.setTimeout(() => {
+          setClickedId(null);
+          lockTimerRef.current = null;
+        }, 850);
+      }
+
       scrollToHref(href);
     } else {
       setMobileOpen(false);
@@ -87,7 +122,7 @@ export function Navbar() {
         <div className="container-shell h-full flex items-center justify-between gap-4">
           <a
             href="#hero"
-            onClick={(e) => handleLinkClick(e, '#hero')}
+            onClick={(e) => handleLinkClick(e, '#hero', 'hero')}
             className="inline-flex items-center text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors duration-200 py-1 shrink-0"
             aria-label="Kishan Kumar Home"
           >
@@ -106,7 +141,7 @@ export function Navbar() {
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={(e) => handleLinkClick(e, item.href)}
+                  onClick={(e) => handleLinkClick(e, item.href, item.id)}
                   aria-label={item.label}
                   aria-current={isActive ? 'location' : undefined}
                   title={item.label}
@@ -130,7 +165,7 @@ export function Navbar() {
           <div className="hidden md:flex items-center shrink-0">
             <a
               href="#contact"
-              onClick={(e) => handleLinkClick(e, '#contact')}
+              onClick={(e) => handleLinkClick(e, '#contact', 'contact')}
               className="type-btn inline-flex items-center justify-center h-10 px-5 rounded-[8px] bg-[var(--accent-primary)] text-[var(--text-on-accent)] hover:bg-[var(--accent-primary-hover)] font-semibold transition-colors duration-200 shadow-sm whitespace-nowrap"
             >
               Get In Touch
@@ -170,7 +205,7 @@ export function Navbar() {
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={(e) => handleLinkClick(e, item.href)}
+                  onClick={(e) => handleLinkClick(e, item.href, item.id)}
                   className={`flex items-center justify-between px-4 py-3.5 rounded-[14px] border transition-colors ${
                     isActive
                       ? 'bg-[#DCEBFB] border-[#BDD8F4] text-[var(--accent-primary)]'
@@ -192,7 +227,7 @@ export function Navbar() {
           <div className="pt-6 border-t border-[var(--border-color)]">
             <a
               href="#contact"
-              onClick={(e) => handleLinkClick(e, '#contact')}
+              onClick={(e) => handleLinkClick(e, '#contact', 'contact')}
               className="type-btn w-full inline-flex items-center justify-center h-12 px-5 rounded-[8px] bg-[var(--accent-primary)] text-[var(--text-on-accent)] hover:bg-[var(--accent-primary-hover)] font-semibold transition-colors shadow-sm"
             >
               Get In Touch

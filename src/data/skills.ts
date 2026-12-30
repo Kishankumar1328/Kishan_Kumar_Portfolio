@@ -114,16 +114,10 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    id: 'devops-tools',
-    title: 'DevOps & Developer Tools',
-    summary: 'Version control, containers, deployment, BI analytics, and cloud suites.',
+    id: 'data-viz',
+    title: 'Data Visualization',
+    summary: 'Interactive BI dashboards, statistical charts, and visual storytelling.',
     skills: [
-      {
-        name: 'Git & GitHub',
-        iconSrc: ['/icons/skills/git.svg', '/icons/skills/github.svg'],
-      },
-      { name: 'Docker', iconSrc: '/icons/skills/docker.svg' },
-      { name: 'Vercel', iconSrc: '/icons/skills/vercel.svg' },
       { name: 'Power BI', iconSrc: '/icons/skills/microsoft-power-bi.svg' },
       { name: 'Tableau', iconSrc: '/icons/skills/tableau-icon.svg' },
       { name: 'Microsoft Excel', iconSrc: '/icons/skills/excel.svg' },
@@ -132,10 +126,23 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Plotly', iconSrc: '/icons/skills/plotly.svg' },
       { name: 'Altair', iconSrc: '/icons/skills/altair.png' },
       { name: 'Bokeh', iconSrc: '/icons/skills/bokeh.svg' },
+      { name: 'IBM Cognos BI', iconSrc: '/icons/skills/ibm.svg' },
+    ],
+  },
+  {
+    id: 'devops-tools',
+    title: 'DevOps & Developer Tools',
+    summary: 'Version control, containers, deployment, and cloud suites.',
+    skills: [
+      {
+        name: 'Git & GitHub',
+        iconSrc: ['/icons/skills/git.svg', '/icons/skills/github.svg'],
+      },
+      { name: 'Docker', iconSrc: '/icons/skills/docker.svg' },
+      { name: 'Vercel', iconSrc: '/icons/skills/vercel.svg' },
       { name: 'IBM Cloud', iconSrc: '/icons/skills/ibm-cloud.svg' },
       { name: 'IBM Watson Studio', iconSrc: '/icons/skills/ibm-watson-studio.svg' },
       { name: 'IBM SPSS', iconSrc: '/icons/skills/spss.svg' },
-      { name: 'IBM Cognos BI', iconSrc: '/icons/skills/ibm.svg' },
     ],
   },
 ];

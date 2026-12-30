@@ -36,7 +36,7 @@ export const PROJECTS: ProjectItem[] = [
       'Surfaces proactive end-of-support alerts and actionable replacement candidates',
     ],
     link: 'https://github.com/Kishankumar1328/NeoAssets-Horizon',
-    image: '/images/projects/neoassets-device.webp',
+    image: '/images/projects/neoassets-horizon-hero.webp',
   },
   {
     id: 'apex-skill',
@@ -298,8 +298,8 @@ export const PROJECTS: ProjectItem[] = [
     results: [
       'Live production web presence at anvi-yarns.vercel.app',
     ],
-    link: 'https://anvi-yarns.vercel.app/',
-    demo: 'https://anvi-yarns.vercel.app/',
+    link: 'https://www.anviyarns.com/',
+    demo: 'https://www.anviyarns.com/',
     image: '/images/projects/anvi-yarns-site.webp',
   },
   {

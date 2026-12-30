@@ -271,6 +271,52 @@ export function SkillIllustration({ categoryId }: IllustrationProps) {
         </svg>
       );
 
+    case 'data-viz':
+      return (
+        <svg
+          viewBox="0 0 160 135"
+          fill="none"
+          aria-hidden="true"
+          className="w-28 sm:w-32 h-auto shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
+        >
+          <defs>
+            <linearGradient id="viz-card" x1="20" y1="20" x2="140" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#FFFFFF" />
+              <stop offset="1" stopColor="#D1E3F5" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="18"
+            y="22"
+            width="124"
+            height="92"
+            rx="14"
+            fill="url(#viz-card)"
+            stroke="#89ABC9"
+            strokeWidth="1.4"
+          />
+          <rect x="34" y="72" width="14" height="28" rx="4" fill="#CDE9E3" stroke="#70A8AB" strokeWidth="1.1" />
+          <rect x="56" y="56" width="14" height="44" rx="4" fill="#D1E3F5" stroke="#457295" strokeWidth="1.1" />
+          <rect x="78" y="64" width="14" height="36" rx="4" fill="#D9CBE8" stroke="#424B84" strokeOpacity="0.65" strokeWidth="1.1" />
+          <rect x="100" y="42" width="14" height="58" rx="4" fill="#424B84" fillOpacity="0.88" />
+          <path
+            d="M36 62 L62 46 L86 52 L114 33"
+            stroke="#70A8AB"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {[
+            [36, 62],
+            [62, 46],
+            [86, 52],
+            [114, 33],
+          ].map(([cx, cy], idx) => (
+            <circle key={idx} cx={cx} cy={cy} r="3.4" fill="#FFFFFF" stroke="#424B84" strokeWidth="1.6" />
+          ))}
+        </svg>
+      );
+
     default:
       return (
         <svg

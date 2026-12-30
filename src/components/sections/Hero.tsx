@@ -68,17 +68,17 @@ export function Hero() {
       />
 
       {/* Artwork Stage: Giant PORTFOLIO Behind Pastel-Lit Portrait */}
-      <div className="relative w-full pt-8 sm:pt-10 lg:pt-6 flex-1 min-h-[380px] flex items-end justify-center pointer-events-none select-none overflow-hidden">
-        {/* Oversized PORTFOLIO Background Typography — all 9 letters clearly visible */}
+      <div className="relative w-full pt-8 sm:pt-10 lg:pt-4 flex-1 min-h-[380px] flex items-end justify-center pointer-events-none select-none overflow-hidden">
+        {/* Oversized PORTFOLIO Background Typography */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-[14%] sm:top-[12%] lg:top-[12%] flex justify-center z-0 px-4"
+          className="absolute inset-x-0 top-[20%] sm:top-[18%] lg:top-[15%] flex justify-center z-0 px-2"
         >
           <span
-            className="font-[family-name:var(--font-condensed)] text-[clamp(4.2rem,15.5vw,15.5rem)] leading-[0.88] tracking-[0.06em] sm:tracking-[0.08em] uppercase text-center whitespace-nowrap bg-clip-text text-transparent origin-top scale-y-[1.28]"
+            className="font-[family-name:var(--font-condensed)] text-[clamp(4.8rem,17.2vw,16.5rem)] leading-[0.84] tracking-[0.015em] uppercase text-center whitespace-nowrap bg-clip-text text-transparent"
             style={{
               backgroundImage:
-                'linear-gradient(180deg, #424B84 0%, #457295 58%, rgba(112, 168, 171, 0.72) 86%, rgba(112, 168, 171, 0.14) 100%)',
+                'linear-gradient(180deg, #424B84 0%, #457295 48%, rgba(112, 168, 171, 0.35) 84%, rgba(245, 242, 237, 0) 100%)',
             }}
           >
             PORTFOLIO
@@ -96,22 +96,22 @@ export function Hero() {
         />
 
         {/* Uncropped Portrait Cutout with Pastel Blue Rim Lighting */}
-        <div className="relative z-10 h-[340px] sm:h-[430px] lg:h-[90%] w-full flex items-end justify-center">
+        <div className="relative z-10 h-[340px] sm:h-[430px] lg:h-full w-full flex items-end justify-center">
           <Image
             src="/images/hero-portrait-clean.png"
             alt="Kishan Kumar Suresh Kumar — AI Engineer portfolio visual"
             width={1360}
             height={1157}
             priority
-            sizes="(max-width: 768px) 82vw, 520px"
+            sizes="(max-width: 768px) 82vw, 560px"
             className="h-full max-h-full w-auto object-contain object-bottom drop-shadow-[0_18px_36px_rgba(16,28,42,0.16)] [mask-image:linear-gradient(to_top,transparent_0%,black_22%,black_100%)]"
           />
         </div>
       </div>
 
       {/* Controls & Bottom Row */}
-      <div className="relative z-20 w-full lg:absolute lg:inset-x-0 lg:bottom-0 pb-6 lg:pb-8 pt-4 lg:pt-0">
-        <div className="container-shell flex flex-col items-center gap-5">
+      <div className="relative z-20 w-full lg:absolute lg:inset-x-0 lg:bottom-0 pb-7 lg:pb-8 pt-4 lg:pt-0">
+        <div className="container-shell flex flex-col items-center gap-6">
           <div className="hero-reveal flex flex-wrap items-center justify-center gap-3">
             <a
               href="#projects"

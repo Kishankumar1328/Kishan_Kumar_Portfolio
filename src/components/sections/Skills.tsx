@@ -228,11 +228,21 @@ export function Skills() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              {rest.map((category, idx) => (
-                <Reveal key={category.id} delay={0.03 * idx}>
-                  <SkillCard category={category} washIndex={idx + 2} />
-                </Reveal>
-              ))}
+              {rest.map((category, idx) => {
+                const isLastOdd = rest.length % 2 === 1 && idx === rest.length - 1;
+                return (
+                  <Reveal
+                    key={category.id}
+                    delay={0.03 * idx}
+                    className={isLastOdd ? 'lg:col-span-2' : undefined}
+                  >
+                    <SkillCard
+                      category={category}
+                      washIndex={idx + 2}
+                    />
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         ) : (
